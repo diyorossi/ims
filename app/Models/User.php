@@ -21,7 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'role',
+        'role_id',
     ];
 
     /**
@@ -44,6 +44,14 @@ class User extends Authenticatable
     ];
 
     /**
+     * Get the role that the user belongs to.
+     */
+    public function role()
+    {
+        return $this->belongsTo(Role::class);
+    }
+
+    /**
      * Get the images uploaded by this user.
      */
     public function images()
@@ -56,7 +64,7 @@ class User extends Authenticatable
      */
     public function isMaster()
     {
-        return $this->role === 'master';
+        return $this->role && $this->role->slug === 'master';
     }
 
     /**
@@ -64,6 +72,14 @@ class User extends Authenticatable
      */
     public function isAdmin()
     {
-        return $this->role === 'admin';
+        return $this->role && $this->role->slug === 'admin';
+    }
+
+    /**
+     * Check if user has a specific role by slug.
+     */
+    public function hasRole($roleSlug)
+    {
+        return $this->role && $this->role->slug === $roleSlug;
     }
 }

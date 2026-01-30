@@ -33,4 +33,7 @@ Route::middleware(['auth'])->group(function () {
     
     // User management routes (master only)
     Route::resource('users', App\Http\Controllers\UserController::class)->except(['show']);
+    
+    // Role management routes (master only)
+    Route::resource('roles', App\Http\Controllers\RoleController::class)->except(['show']);
 });

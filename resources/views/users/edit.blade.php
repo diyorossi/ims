@@ -70,6 +70,29 @@
                             <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" style="padding: 0.75rem;">
                         </div>
 
+                        <div class="mb-4">
+                            <label for="role_id" class="form-label" style="font-weight: 600; color: #1a202c;">
+                                <i class="bi bi-shield-check me-2" style="color: #6366f1;"></i>User Role
+                            </label>
+                            <select class="form-select @error('role_id') is-invalid @enderror" id="role_id" name="role_id" required style="padding: 0.75rem;">
+                                <option value="">Select a role</option>
+                                @foreach($roles as $role)
+                                    <option value="{{ $role->id }}" {{ old('role_id', $user->role_id) == $role->id ? 'selected' : '' }}>
+                                        {{ $role->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            @error('role_id')
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
+                            @enderror
+                            <div class="form-text mt-2" style="display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="bi bi-info-circle" style="color: #6366f1;"></i>
+                                <span>Select the appropriate role for this user</span>
+                            </div>
+                        </div>
+
                         <div class="d-flex justify-content-between gap-2">
                             <a href="{{ route('users.index') }}" class="btn btn-secondary" style="padding: 0.75rem 2rem;">
                                 <i class="bi bi-x-circle me-2"></i>Cancel

@@ -25,7 +25,9 @@ class HomeController extends Controller
     {
         $totalImages = \App\Models\Image::count();
         $userImages = auth()->user()->images()->count();
-        $totalUsers = \App\Models\User::where('role', 'admin')->count();
+        $totalUsers = \App\Models\User::whereHas('role', function($query) {
+            $query->where('slug', '!=', 'master');
+        })->count();
         $storageUsed = \App\Models\Image::sum('size');
 
         return view('home', compact('totalImages', 'userImages', 'totalUsers', 'storageUsed'));
