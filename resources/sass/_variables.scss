@@ -1,7 +1,20 @@
 // Body
-$body-bg: #f8fafc;
+$body-bg: #f4f7fc;
 
 // Typography
-$font-family-sans-serif: 'Nunito', sans-serif;
-$font-size-base: 0.9rem;
+$font-family-sans-serif: 'Inter', 'Nunito', sans-serif;
+$font-size-base: 0.95rem;
 $line-height-base: 1.6;
+
+// Colors - Modern palette
+$primary: #6366f1;
+$secondary: #64748b;
+$success: #10b981;
+$info: #06b6d4;
+$warning: #f59e0b;
+$danger: #ef4444;
+
+// Borders
+$border-radius: 0.75rem;
+$border-radius-sm: 0.5rem;
+$border-radius-lg: 1rem;
