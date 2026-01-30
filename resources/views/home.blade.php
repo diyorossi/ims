@@ -4,7 +4,7 @@
 <div class="container">
     <div class="row justify-content-center">
         <div class="col-md-12">
-            <h2 class="mb-4">Dashboard</h2>
+            <h2 class="mb-4">Dashboards</h2>
             
             @if (session('success'))
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
