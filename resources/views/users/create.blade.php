@@ -69,9 +69,32 @@
                             <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" required style="padding: 0.75rem;">
                         </div>
 
+                        <div class="mb-4">
+                            <label for="role_id" class="form-label" style="font-weight: 600; color: #1a202c;">
+                                <i class="bi bi-shield-check me-2" style="color: #6366f1;"></i>User Role
+                            </label>
+                            <select class="form-select @error('role_id') is-invalid @enderror" id="role_id" name="role_id" required style="padding: 0.75rem;">
+                                <option value="">Select a role</option>
+                                @foreach($roles as $role)
+                                    <option value="{{ $role->id }}" {{ old('role_id') == $role->id ? 'selected' : '' }}>
+                                        {{ $role->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            @error('role_id')
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
+                            @enderror
+                            <div class="form-text mt-2" style="display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="bi bi-info-circle" style="color: #6366f1;"></i>
+                                <span>Select the appropriate role for this user</span>
+                            </div>
+                        </div>
+
                         <div class="alert alert-info" style="border-left: 4px solid #06b6d4;">
                             <i class="bi bi-info-circle-fill me-2"></i>
-                            <strong>Note:</strong> The user will be created with "Admin" role. Admin users can upload and delete their own images but cannot manage other users.
+                            <strong>Note:</strong> Different roles have different permissions. Make sure to select the appropriate role for the user.
                         </div>
 
                         <div class="d-flex justify-content-between gap-2">

@@ -59,7 +59,7 @@
                                             </td>
                                             <td>
                                                 <span class="badge" style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);">
-                                                    <i class="bi bi-shield-check me-1"></i>{{ ucfirst($user->role) }}
+                                                    <i class="bi bi-shield-check me-1"></i>{{ $user->role->name }}
                                                 </span>
                                             </td>
                                             <td style="color: #64748b;">

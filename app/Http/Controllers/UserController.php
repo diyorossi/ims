@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Role;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Gate;
 
@@ -25,7 +26,9 @@ class UserController extends Controller
      */
     public function index()
     {
-        $users = User::where('role', 'admin')->latest()->paginate(15);
+        $users = User::with('role')->whereHas('role', function($query) {
+            $query->where('slug', '!=', 'master');
+        })->latest()->paginate(15);
         return view('users.index', compact('users'));
     }
 
@@ -34,7 +37,8 @@ class UserController extends Controller
      */
     public function create()
     {
-        return view('users.create');
+        $roles = Role::where('slug', '!=', 'master')->get();
+        return view('users.create', compact('roles'));
     }
 
     /**
@@ -46,13 +50,21 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
+            'role_id' => 'required|exists:roles,id',
         ]);
+
+        // Prevent creating master users
+        $role = Role::find($request->role_id);
+        if ($role->slug === 'master') {
+            return back()->with('error', 'Cannot create master user.')
+                ->withInput();
+        }
 
         User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role' => 'admin',
+            'role_id' => $request->role_id,
         ]);
 
         return redirect()->route('users.index')
@@ -69,7 +81,8 @@ class UserController extends Controller
             return back()->with('error', 'Cannot edit master user.');
         }
 
-        return view('users.edit', compact('user'));
+        $roles = Role::where('slug', '!=', 'master')->get();
+        return view('users.edit', compact('user', 'roles'));
     }
 
     /**
@@ -86,10 +99,19 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
             'password' => 'nullable|string|min:8|confirmed',
+            'role_id' => 'required|exists:roles,id',
         ]);
+
+        // Prevent changing to master role
+        $role = Role::find($request->role_id);
+        if ($role->slug === 'master') {
+            return back()->with('error', 'Cannot assign master role.')
+                ->withInput();
+        }
 
         $user->name = $request->name;
         $user->email = $request->email;
+        $user->role_id = $request->role_id;
         
         if ($request->filled('password')) {
             $user->password = Hash::make($request->password);

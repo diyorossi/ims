@@ -13,7 +13,7 @@
                     <p class="text-muted mb-0">Welcome back, <strong>{{ Auth::user()->name }}</strong>!</p>
                 </div>
                 <div class="badge" style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); font-size: 0.9rem; padding: 0.5rem 1rem;">
-                    <i class="bi bi-shield-check me-1"></i>{{ ucfirst(Auth::user()->role) }}
+                    <i class="bi bi-shield-check me-1"></i>{{ Auth::user()->role->name }}
                 </div>
             </div>
             
@@ -151,7 +151,7 @@
                                         <p class="mb-1 text-muted" style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Account Role</p>
                                         <p class="mb-0">
                                             <span class="badge" style="background: linear-gradient(135deg, {{ Auth::user()->isMaster() ? '#ef4444' : '#6366f1' }} 0%, {{ Auth::user()->isMaster() ? '#dc2626' : '#4f46e5' }} 100%); font-size: 1rem; padding: 0.5rem 1rem;">
-                                                <i class="bi bi-{{ Auth::user()->isMaster() ? 'star-fill' : 'shield-check' }} me-1"></i>{{ ucfirst(Auth::user()->role) }}
+                                                <i class="bi bi-{{ Auth::user()->isMaster() ? 'star-fill' : 'shield-check' }} me-1"></i>{{ Auth::user()->role->name }}
                                             </span>
                                         </p>
                                     </div>
