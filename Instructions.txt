@@ -1,0 +1,88 @@
+I need you to build a functional image management web application using Laravel 8 and MySQL. This application serves as an image hosting platform similar to Cloudinary.
+Core Requirements:
+1. Authentication System:
+
+Implement login/logout functionality
+Two user roles: Master and Admin
+Master role: Full access to all features including user management
+Admin role: Can only upload and delete images (no user management access)
+
+2. Image Management Features:
+Upload (Create):
+
+Users can upload images to the server
+Store images in a dedicated storage directory
+Save image metadata (filename, path, size, upload date, uploader) in MySQL database
+Support common image formats (JPG, PNG, GIF, WebP)
+Implement file validation and size limits
+
+Delete:
+
+Users can delete images they uploaded
+Master can delete any image
+Remove both the physical file and database record
+Implement soft delete or permanent delete (your choice)
+
+View:
+
+Display all uploaded images in a grid/gallery view
+Show image preview/thumbnail
+Display image details (name, size, upload date, uploader)
+Implement pagination for better performance
+
+Copy Link (CDN functionality):
+
+Generate a public URL for each uploaded image
+Provide a "Copy Link" button for each image
+The link should be accessible without authentication (public CDN-style access)
+Implement a public route for serving images
+
+3. User Management (Master only):
+
+Master can create new Admin users
+Master can view, edit, and delete Admin users
+Master can reset Admin passwords
+Store user credentials securely (hashed passwords)
+
+Technical Specifications:
+
+Framework: Laravel 8
+Database: MySQL
+Use Laravel's built-in authentication scaffolding
+Use Laravel's storage system for file management
+Implement proper authorization using Gates or Policies
+Use migrations for database schema
+Seed initial Master user credentials
+Implement CSRF protection
+Use responsive design (Bootstrap or Tailwind CSS)
+
+Database Schema Suggestions:
+
+users table: id, name, email, password, role (master/admin), timestamps
+images table: id, user_id, filename, original_name, path, size, mime_type, public_url, timestamps
+
+Additional Features to Consider:
+
+Image search/filter functionality
+Bulk upload capability
+Storage usage statistics
+Image compression options
+Download original image option
+
+Security Requirements:
+
+Validate file types and sizes
+Prevent directory traversal attacks
+Implement rate limiting for uploads
+Secure file storage outside public directory
+Proper role-based access control
+
+Deliverables:
+
+Complete Laravel 8 application with all migrations
+Seeded Master user (email: master@example.com, password: password)
+All CRUD operations for images and users
+Responsive UI with clean design
+README with installation instructions
+
+Please set up the complete project structure, implement all features, and ensure the application is ready to run after composer install, database migration, and basic configuration.
