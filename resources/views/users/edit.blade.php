@@ -1,21 +1,33 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container">
+<div class="container py-4">
     <div class="row justify-content-center">
         <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">
-                    <h5 class="mb-0">Edit User</h5>
+            <div class="fade-in">
+                <div class="mb-4">
+                    <a href="{{ route('users.index') }}" class="btn btn-outline-secondary" style="border-radius: 0.5rem;">
+                        <i class="bi bi-arrow-left me-2"></i>Back to Users
+                    </a>
                 </div>
-                <div class="card-body">
+                
+                <div class="card">
+                    <div class="card-header" style="padding: 1.5rem;">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-pencil-square me-2" style="font-size: 1.5rem;"></i>
+                            <h5 class="mb-0" style="font-weight: 700;">Edit User</h5>
+                        </div>
+                    </div>
+                    <div class="card-body" style="padding: 2rem;">
                     <form action="{{ route('users.update', $user) }}" method="POST">
                         @csrf
                         @method('PUT')
                         
-                        <div class="mb-3">
-                            <label for="name" class="form-label">Name</label>
-                            <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name', $user->name) }}" required>
+                        <div class="mb-4">
+                            <label for="name" class="form-label" style="font-weight: 600; color: #1a202c;">
+                                <i class="bi bi-person me-2" style="color: #6366f1;"></i>Full Name
+                            </label>
+                            <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name', $user->name) }}" required style="padding: 0.75rem;">
                             @error('name')
                                 <div class="invalid-feedback">
                                     {{ $message }}
@@ -23,9 +35,11 @@
                             @enderror
                         </div>
 
-                        <div class="mb-3">
-                            <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email', $user->email) }}" required>
+                        <div class="mb-4">
+                            <label for="email" class="form-label" style="font-weight: 600; color: #1a202c;">
+                                <i class="bi bi-envelope me-2" style="color: #6366f1;"></i>Email Address
+                            </label>
+                            <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email', $user->email) }}" required style="padding: 0.75rem;">
                             @error('email')
                                 <div class="invalid-feedback">
                                     {{ $message }}
@@ -33,28 +47,40 @@
                             @enderror
                         </div>
 
-                        <div class="mb-3">
-                            <label for="password" class="form-label">New Password (leave blank to keep current)</label>
-                            <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password">
+                        <div class="mb-4">
+                            <label for="password" class="form-label" style="font-weight: 600; color: #1a202c;">
+                                <i class="bi bi-lock me-2" style="color: #6366f1;"></i>New Password
+                            </label>
+                            <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" style="padding: 0.75rem;">
                             @error('password')
                                 <div class="invalid-feedback">
                                     {{ $message }}
                                 </div>
                             @enderror
-                            <div class="form-text">Minimum 8 characters</div>
+                            <div class="form-text mt-2" style="display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="bi bi-info-circle" style="color: #6366f1;"></i>
+                                <span>Leave blank to keep current password • Minimum 8 characters</span>
+                            </div>
                         </div>
 
-                        <div class="mb-3">
-                            <label for="password_confirmation" class="form-label">Confirm New Password</label>
-                            <input type="password" class="form-control" id="password_confirmation" name="password_confirmation">
+                        <div class="mb-4">
+                            <label for="password_confirmation" class="form-label" style="font-weight: 600; color: #1a202c;">
+                                <i class="bi bi-lock-fill me-2" style="color: #6366f1;"></i>Confirm New Password
+                            </label>
+                            <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" style="padding: 0.75rem;">
                         </div>
 
-                        <div class="d-flex justify-content-between">
-                            <a href="{{ route('users.index') }}" class="btn btn-secondary">Cancel</a>
-                            <button type="submit" class="btn btn-primary">Update User</button>
+                        <div class="d-flex justify-content-between gap-2">
+                            <a href="{{ route('users.index') }}" class="btn btn-secondary" style="padding: 0.75rem 2rem;">
+                                <i class="bi bi-x-circle me-2"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem;">
+                                <i class="bi bi-check-circle me-2"></i>Update User
+                            </button>
                         </div>
                     </form>
                 </div>
+            </div>
             </div>
         </div>
     </div>
